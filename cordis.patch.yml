@@ -1,0 +1,49 @@
+# dsh-wechat-analyzer bundle patch layer.
+#
+# Two rows make up the DSH plugin:
+#   1. dsh-wechat-analyzer-mcp   - the in-box MCP client bridge launches the
+#      packaged Python stdio server through scripts/dsh_mcp_launcher.cjs.
+#   2. dsh-wechat-analyzer-guide - the in-box skill-filesystem provider exposes
+#      the bundled usage guide in skill/wechat-analyzer.
+#
+# Paths are resolved from the installed package (Loader baseUrl), never from
+# the current working directory. Set WECHAT_ANALYZER_PYTHON before starting
+# DSH when a Python 3.10+ interpreter with the `mcp` SDK is not on PATH.
+# DEEPSEEK_API_KEY enables the optional AI insight tools (local-template
+# fallback when unset); WECHAT_ANALYZER_DATA_DIR overrides the runtime data
+# directory (default: system temp dir / wechat-analyzer).
+
+- insert:
+    - id: dsh-wechat-analyzer-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: wechat
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-wechat-analyzer/package.json')), 'scripts', 'dsh_mcp_launcher.cjs')
+        cwd: !!js process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-wechat-analyzer/package.json'))
+        toolCallTimeoutMs: 300000
+        startupTimeoutMs: 30000
+        closeTimeoutMs: 5000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 500
+          maxDelayMs: 30000
+          maxAttempts: 10
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+          WECHAT_ANALYZER_PYTHON: !!js process.env.WECHAT_ANALYZER_PYTHON || ''
+          DEEPSEEK_API_KEY: !!js process.env.DEEPSEEK_API_KEY || ''
+          WECHAT_ANALYZER_DATA_DIR: !!js process.env.WECHAT_ANALYZER_DATA_DIR || ''
+
+    - id: dsh-wechat-analyzer-guide
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: dsh-wechat-analyzer-plugin
+        includeDefaultRoots: false
+        watch: false
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-wechat-analyzer/package.json')), 'skill')

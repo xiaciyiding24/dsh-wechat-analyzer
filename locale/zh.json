@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "微信聊天分析助手",
+    "description": "隐私优先的本地聊天记录分析：支持微信/QQ/iMessage/短信/邮件记录的话题地图、MBTI 与大五人格估计、情感趋势、关系健康度、群聊结构、隐私泄露扫描与四层融合回复预测，通过 31 个 mcp__wechat__* 工具和随包使用指南接入 DSH。全部规则分析在本机完成、不联网、不上传聊天原文；仅可选的 AI 洞察工具在设置 DEEPSEEK_API_KEY 时调用 DeepSeek API，无 Key 时自动降级为本地模板并明确标注「非模型生成」，任何 LLM 请求前自动脱敏。需要本机 Python 3.10+ 并运行 pip install \"mcp>=1.0\" jieba；requirements.txt 中的其余可选依赖用于文档导入、RAG 预测与更多导出格式，缺依赖时相应工具自动降级（可调用 mcp__wechat__get_skill_status 查看环境状态）。WECHAT_ANALYZER_PYTHON 可指定解释器；运行时数据（聊天库、快照、画像、导出报告）默认落系统临时目录下的 wechat-analyzer 文件夹，可用 WECHAT_ANALYZER_DATA_DIR 覆盖，绝不写入插件包内。桌面捕获工具（剪贴板监控、微信窗口读取）仅支持 Windows。所有结论均为启发式估计、仅供参考，不构成心理、法律或职业评估。停用插件会移除工具与指南，但不会删除已记录的数据。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-wechat-analyzer",
+  "version": "1.0.0",
+  "description": "Privacy-first local chat analysis for DeepSeek Harness: topic maps, MBTI & Big Five, sentiment, relationship health, group structure, PII scan, reply prediction and Windows desktop capture via 31 MCP tools.",
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon.svg": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "scripts",
+    "skill",
+    "mcp_server.py",
+    "friendly_errors.py",
+    "config.json",
+    "requirements.txt",
+    "analyzers",
+    "core",
+    "predictors",
+    "rag",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh-market",
+    "mcp",
+    "wechat",
+    "chat-analysis",
+    "privacy-first",
+    "sentiment",
+    "mbti",
+    "big-five",
+    "topic-modeling",
+    "pii-detection",
+    "reply-prediction",
+    "微信",
+    "聊天分析",
+    "隐私",
+    "情感分析",
+    "话题地图"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
