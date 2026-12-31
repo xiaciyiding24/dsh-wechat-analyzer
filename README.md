@@ -1,6 +1,6 @@
 # dsh-wechat-analyzer
 
-**GitHub / GitHub**: [Star this repository / 点 Star](https://github.com/xiaciyiding24/dsh-wechat-analyzer/stargazers) · [Download source ZIP / 下载源码 ZIP](https://github.com/xiaciyiding24/dsh-wechat-analyzer/archive/refs/heads/main.zip)
+**Project links / 项目入口**: [Star this repository / 点 Star](https://github.com/xiaciyiding24/dsh-wechat-analyzer/stargazers) · [Download source ZIP / 下载源码 ZIP](https://github.com/xiaciyiding24/dsh-wechat-analyzer/archive/refs/heads/main.zip)
 
 > This is a source archive, not a prebuilt plugin package. Use the DSH marketplace installation instructions below. / 此链接为源码归档，不是预构建插件包；安装请按下文 DSH 插件市场说明操作。
 
