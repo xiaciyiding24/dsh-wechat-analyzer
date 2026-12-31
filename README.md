@@ -1,5 +1,10 @@
 # dsh-wechat-analyzer
 
+**GitHub / GitHub**: [Star this repository / 点 Star](https://github.com/xiaciyiding24/dsh-wechat-analyzer/stargazers) · [Download source ZIP / 下载源码 ZIP](https://github.com/xiaciyiding24/dsh-wechat-analyzer/archive/refs/heads/main.zip)
+
+> This is a source archive, not a prebuilt plugin package. Use the DSH marketplace installation instructions below. / 此链接为源码归档，不是预构建插件包；安装请按下文 DSH 插件市场说明操作。
+
+
 > **中文** · 隐私优先的本地聊天分析插件：话题地图、MBTI/大五、情感趋势、关系健康度、群聊结构、隐私扫描、回复预测，31 个 MCP 工具，规则分析零联网
 >
 > **English** · Privacy-first local chat analysis plugin: topic maps, MBTI/Big Five, sentiment trends, relationship health, group structure, PII scan, reply prediction — 31 MCP tools, rule analysis fully offline
